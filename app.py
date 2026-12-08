@@ -31,5 +31,5 @@ if __name__ == "__main__":
     socketserver.TCPServer.allow_reuse_address = True
     
     with socketserver.TCPServer(("", PORT), MyRequestHandler) as httpd:
-        print(f"服务已启动，正在监听端口 {PORT}...")
+        print(f"服务已启动，工作在端口 {PORT}...")
         httpd.serve_forever()
