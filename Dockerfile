@@ -1,5 +1,5 @@
 # 1. 指定基础镜像（唯一必须有的指令）
-FROM python:3.14-slim
+FROM public.ecr.aws/docker/library/python:3.14-slim
 
 # 2. 设置容器内的工作目录
 WORKDIR /app
