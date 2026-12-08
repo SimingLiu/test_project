@@ -20,7 +20,7 @@ class MyRequestHandler(http.server.SimpleHTTPRequestHandler):
             response = "OK"
         else:
             self.send_response(404)
-            response = "404 Page Not Found"
+            response = "404 Page Not Found!"
             
         # 写入响应体（需要编码为 bytes）
         self.wfile.write(response.encode('utf-8'))
