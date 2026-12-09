@@ -15,7 +15,7 @@ class MyRequestHandler(http.server.SimpleHTTPRequestHandler):
         
         # 根据请求路径返回不同的内容（类似 Gin 的简单路由）
         if self.path == '/':
-            response = "Hello, World! 这是首页。"
+            response = "Hello, World! 这是首页。V2"
         elif self.path == '/health':
             response = "OK"
         else:
