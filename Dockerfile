@@ -6,8 +6,10 @@ COPY . .
 
 ENV GO111MODULE=on
 ENV GOPROXY=https://goproxy.cn,direct
-# 私有包（github.com/linketech/microg/v4）必须绕过公共代理与校验库，与 wcg-gateway / hive-eventer 口径一致
+# 私有包（github.com/linketech/microg）必须绕过公共代理与校验库
 ENV GOPRIVATE="github.com/dbjtech/*,github.com/linketech/*"
+# 下面的 环境变量必须加，否则go mod 会报 terminal prompts disabled 的错
+ENV GIT_TERMINAL_PROMPT=1
 
 # 4. 容器启动时默认执行的命令
 RUN --mount=type=secret,id=netrc,target=/root/.netrc go mod download
