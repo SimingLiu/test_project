@@ -1,3 +1,5 @@
 .code-review-graph
 *.log
 go.sum
+.vscode/
+**.exe

@@ -11,7 +11,9 @@ ENV GOPRIVATE="github.com/dbjtech/*,github.com/linketech/*"
 # 下面的 环境变量必须加，否则go mod 会报 terminal prompts disabled 的错
 ENV GIT_TERMINAL_PROMPT=1
 
-RUN --mount=type=secret,id=netrc,target=/root/.netrc go mod download
+# 用 all 才会写出模块本身的 h1 校验和；裸 go mod download 只写 go.mod 的校验和，
+# 在 go.sum 缺失的干净构建上下文里会导致后续 go build 报 missing go.sum entry
+RUN --mount=type=secret,id=netrc,target=/root/.netrc go mod download all
 # 静态链接，避免运行阶段缺少动态库
 RUN CGO_ENABLED=0 go build -o /src/app .
 
