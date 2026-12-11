@@ -1,0 +1,7 @@
+services:
+  app:
+    image: test-project:local
+    ports:
+      - "18000:18000"
+    restart: unless-stopped
+

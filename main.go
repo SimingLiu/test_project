@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"runtime"
 
 	"github.com/linketech/microg/v5"
 )
@@ -14,7 +15,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	microg.I("收到首页请求: " + r.URL.Path)
 	w.Header().Set("Content-Type", "text/html")
 	w.WriteHeader(http.StatusOK)
-	fmt.Fprint(w, "Hello, World! 这是首页。")
+	fmt.Fprintf(w, "Hello, World! 这是首页。Go 版本: %s", runtime.Version())
 }
 
 // 健康检查处理
@@ -47,7 +48,7 @@ func main() {
 		Handler: logMiddleware(mux),
 	}
 
-	microg.I(fmt.Sprintf("服务已启动，正在监听端口 %d...", PORT))
+	microg.I(fmt.Sprintf("服务已启动，正在监听端口 %d... Go 版本: %s", PORT, runtime.Version()))
 	if err := server.ListenAndServe(); err != nil {
 		microg.W(fmt.Sprintf("服务异常退出: %v", err))
 	}

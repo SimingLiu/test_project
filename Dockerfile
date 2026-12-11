@@ -1,7 +1,7 @@
-# 1. 指定基础镜像（唯一必须有的指令）
-FROM registry.cn-qingdao.aliyuncs.com/from_docker_hub/golang:1.26-alpine-git
+# 构建阶段：下载依赖并编译
+FROM registry.cn-qingdao.aliyuncs.com/from_docker_hub/golang:1.26-alpine-git AS builder
 
-# 2. 将当前目录下的代码复制到容器内
+WORKDIR /src
 COPY . .
 
 ENV GO111MODULE=on
@@ -11,6 +11,15 @@ ENV GOPRIVATE="github.com/dbjtech/*,github.com/linketech/*"
 # 下面的 环境变量必须加，否则go mod 会报 terminal prompts disabled 的错
 ENV GIT_TERMINAL_PROMPT=1
 
-# 4. 容器启动时默认执行的命令
 RUN --mount=type=secret,id=netrc,target=/root/.netrc go mod download
-RUN go buld -o app .
+# 静态链接，避免运行阶段缺少动态库
+RUN CGO_ENABLED=0 go build -o /src/app .
+
+# 运行阶段：只保留编译产物
+FROM registry.cn-qingdao.aliyuncs.com/from_docker_hub/alpine:3.24
+
+WORKDIR /app
+COPY --from=builder /src/app /app/app
+EXPOSE 18000
+
+CMD ["./app"]
